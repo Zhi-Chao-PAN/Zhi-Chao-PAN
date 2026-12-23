@@ -1,63 +1,81 @@
-# 你好，我是潘志超
+# 潘志超
 
-[English](README.md) · [个人网站](https://www.panzhichao.com/zh)
+[English](README.md) · [个人网站](https://www.panzhichao.com/zh) · [研究作品集 PDF](https://github.com/Zhi-Chao-PAN/personal-website/blob/e8fc7546eeab074ef29dba272668ab4b68e27293/public/evidence/autoresearch-v16-project-portfolio-pan-zhichao.pdf)
 
-我目前就读于扬州大学广陵学院计算机相关专业，正在准备 AI / 计算机方向的硕士升学，也关注相关求职机会。
+我在扬州大学广陵学院读计算机科学与技术，计划攻读人工智能方向的硕士。做 AI 产品时，我关心用户能否查出一个答案的依据，在证据变化时重新做判断。
 
-我关注 AI 应用产品、模型评测和智能体工作流。在这些项目中，我主要负责产品需求、方案取舍、组织 AI 辅助实现，以及结果检查和迭代。项目案例会说明解决的问题、已有证据和当前边界。
+我负责梳理需求、选择方案和验收结果，借助 AI 工具完成开发、测试与分析。
 
-## 近期研究证据
+## 你会发布这个新模型吗？
 
-三个研究案例围绕任务构造、训练输入核查和公平实验对照展开，公开源码、纠错记录、结果与复核入口。实现与分析使用 AI 工具协作；本人已完成的操作在下方单独说明。
+两道题，新旧版本都只答对了**一道**。以下数据来自我在 [LLM Evaluation Playbook](https://github.com/Zhi-Chao-PAN/llm-evaluation-playbook/tree/c9ead6ab8c76fe3e97de27f76ef91a477cbf7c58) 中使用的虚构案例。月度经常性收入（美元）允许有 2% 的误差，流失率影响允许相差 0.5 个百分点。
 
-- **[Research Agent Bench · r2 固定快照](https://github.com/Zhi-Chao-PAN/research-agent-bench/releases/tag/reviewer-snapshot-2026-09-23-r2)**：将加权 RRF 选参做成最多六次开发反馈的任务，公开论文到任务的对照索引。CI 构建审计容器，并在断网运行阶段检查轨迹与虚构数据。三条新增代理轨迹选到同一配置，未胜过预设六点搜索；公开测试分析属于探索性结果。
-- **[LoRA 鲁棒性 · 固定快照](https://github.com/Zhi-Chao-PAN/lora-robustness-reproduction/releases/tag/reviewer-snapshot-2026-09-23)**：纠正错误分词输入后，在 MRPC 与 PAWS 上做有 21 次运行汇总记录的实验。PAWS balanced accuracy 接近常量预测基线；公开 CI 核验发布证据，不重新训练。
-- **[电池容量重建 · 固定协议与三种子结果](https://github.com/Zhi-Chao-PAN/safety-critical-battery-prognostics/tree/74953917964a52798b3c352564aadbcf68f4d912/experiments/logo_capacity_reconstruction)**：六电芯留一验证，三个训练种子，两模型共 36 条结果。在相同噪声和后处理下，PINN/LSTM 平均 RMSE 为 0.9814/0.2221 Ah，PINN 对初始化更敏感；两者的零向上跳变来自共同的单调后处理。输入包含已观测容量，因此结论限于重建/去噪。
+| 版本 | 月收入 | 流失影响（百分点） |
+| --- | ---: | ---: |
+| 参考值 | 4,817,500 | 5.97 |
+| 旧版 | 4,830,000 | 6.48 |
+| 新版 | 5,100,000 | 5.80 |
 
-其后 AI 代理按固定 BEIR 获取脚本在同机[复跑 r2 源码](https://github.com/Zhi-Chao-PAN/research-agent-bench/blob/bda86d3f5d48b4b9a7d12ca8913ffdf4c989a238/PUBLIC_BEIR_UPSTREAM_REPLAY_2026-09-23.md)。本地获取日志与重建的排名缓存支持有限范围的数值重复性，不是独立网络来源证明、盲测或跨机器验证。
+<details>
+<summary><strong>查看退步的是哪一题，自己跑一遍</strong></summary>
 
-与公开实验分开，我在 WSL 亲自对 3 查询、12 文档虚构开发夹具做了六次不同候选调用，记录事前假设，并自行写出六题方法初稿。六题初稿包含预写部分；该记录说明本人已完成的具体操作范围。
+我会暂缓发布。新版收入估算超过了 **4,913,850 美元**的容许上限。流失率那一题，旧版仅超出容许范围 0.01 个百分点，新版已答对。只看总分会同时错过这两处变化。
 
-随后结合 AI 工具完成 NFCorpus 数据重建、六轮开发反馈与冻结测试，并构建运行 Docker 审计容器；本人核对命令与选参逻辑。冻结的 `k=60`、`w=0.85` 得到公开测试 nDCG@10 `0.308123`；这是已探索公开数据上的流程验证，原 r2 代理负结论保留。[公开流程摘要](https://www.panzhichao.com/evidence/autoresearch-v16-formal-workflow-summary.json)。
+在上方链接对应的 Playbook 仓库根目录，使用 Python 3.9 或更高版本和 POSIX shell 执行下列命令。只需标准库和仓库自带的样例。
 
-[四页研究项目作品集](https://www.panzhichao.com/evidence/autoresearch-v16-project-portfolio-pan-zhichao.pdf) · [研究代理固定源码审阅包](https://github.com/Zhi-Chao-PAN/research-agent-bench/releases/download/reviewer-snapshot-2026-09-23-r2/research-agent-bench-reviewer-snapshot-2026-09-23-r2-reviewer-bundle.zip) · [LoRA 固定源码审阅包](https://github.com/Zhi-Chao-PAN/lora-robustness-reproduction/releases/download/reviewer-snapshot-2026-09-23/lora-robustness-reproduction-reviewer-snapshot-2026-09-23-reviewer-bundle.zip)。两个 ZIP 均含固定标签源码、逐文件哈希清单、简短审阅指南和离线核验；原始数据与预训练权重仍须从上游获取。各 Release 说明列有 ZIP 哈希和核验范围。
+```sh
+ex=examples
+ex=$ex/synthetic-saas-analysis
+python3 tools/audit_runs.py \
+  "$ex/tolerances_judge.json" \
+  "$ex/baseline_judge.jsonl" \
+  "$ex/candidate_judge.jsonl" \
+  --seed qa
+```
 
-[中英文项目证据与边界](https://www.panzhichao.com/zh/projects/autoresearch-evidence-pack)
+预期退出码为 `1`，一题退步，一题改善。可继续[查看判定规则](https://github.com/Zhi-Chao-PAN/llm-evaluation-playbook/blob/c9ead6ab8c76fe3e97de27f76ef91a477cbf7c58/examples/synthetic-saas-analysis/tolerances_judge.json)，或[对这两题做盲审](https://github.com/Zhi-Chao-PAN/llm-evaluation-playbook/blob/c9ead6ab8c76fe3e97de27f76ef91a477cbf7c58/docs/08-run-audit.md)。
 
-## 重点项目
+</details>
 
-### [LaunchLens AI](https://github.com/Zhi-Chao-PAN/launchlens-ai)
+## 复核之后，如何跟进？
 
-把创业想法、可编辑的市场进入计划、验证证据和引用证据的 AI 决策简报串起来的工作台。项目涉及产品流程设计、可选模型接入、云端快照和保护隐私的分享。项目提供确定性的演示模式，并公开说明商业化准备情况。
+| 项目 | 可以动手试的流程 |
+| --- | --- |
+| [ModelEval Studio](https://github.com/Zhi-Chao-PAN/model-eval-studio/tree/c1cb470985c376c3159cbb0e4c1c7e1941fe473a) | 按[评审操作指南](https://github.com/Zhi-Chao-PAN/model-eval-studio/blob/c1cb470985c376c3159cbb0e4c1c7e1941fe473a/docs/reviewer-journey.md)修订一条评价，分别导出旧版和新版报告，核对改动依据。 |
+| [LaunchLens AI](https://github.com/Zhi-Chao-PAN/launchlens-ai/tree/648c1ebd4b8ea80102a52f81b90968cc7a194bbb) | 将产品假设和一条用户反馈放在一起，看看[演示工作区](https://github.com/Zhi-Chao-PAN/launchlens-ai/blob/648c1ebd4b8ea80102a52f81b90968cc7a194bbb/docs/evidence-review.png)里哪项决策值得重审。 |
+| [LaunchLens Research Studio](https://github.com/Zhi-Chao-PAN/launchlens-research-studio/tree/5f58c484d56f6c4ec7591bb9ec6c43b69130b568) | 按[试用指南](https://github.com/Zhi-Chao-PAN/launchlens-research-studio/blob/5f58c484d56f6c4ec7591bb9ec6c43b69130b568/docs/TRIAL_GUIDE.md)导出报告，核对结论引用的原文，在本地记下追问。 |
 
-[项目案例](https://www.panzhichao.com/zh/projects/launchlens-ai) · [在线演示](https://launchlens-ai-two.vercel.app)
+## 智能体胜过预设搜索了吗？
 
-### [LLM Evaluation Playbook](https://github.com/Zhi-Chao-PAN/llm-evaluation-playbook)
+[Research Agent Bench](https://github.com/Zhi-Chao-PAN/research-agent-bench/tree/3a72a4326b647d63a2026b1a2aa4f47fda80e482) 允许智能体用六次开发集反馈调整检索参数。我把已有的 NFCorpus 排名按查询逐条比较。早期这轮实验的平均 nDCG@10 比六点预设搜索高 0.001581，配对自助法得到的 95% 置信区间跨过了零。
 
-把评测实践整理为可复用的任务规格、评分标准指引、数值容差检查和题包校验工具。公开示例均为合成内容；Python 工具只使用标准库，CI 配置覆盖 Python 3.9、3.11 和 3.12。
+![早期实验与预设搜索共比较 323 条查询。59 胜、208 平、56 负。均值差 +0.001581，95% 区间为 −0.002687 至 +0.005901。](figures/paired-zh.svg)
 
-[项目案例](https://www.panzhichao.com/zh/projects/llm-evaluation-playbook) · [示例题包](https://github.com/Zhi-Chao-PAN/llm-evaluation-playbook/tree/main/examples/synthetic-saas-analysis)
+后续的 [r2 实验](https://github.com/Zhi-Chao-PAN/research-agent-bench/releases/tag/reviewer-snapshot-2026-09-23-r2)有三条新增轨迹，但它们选出了**完全相同的排序**，只能计作一种结果。这一排序得分 **0.307044**，低于预设的 **0.307294**。这份公开测试集此前已被分析过，结论仅供探索。
 
-### [AI CLI Orchestrator · AIW](https://github.com/Zhi-Chao-PAN/ai-cli-orchestrator)
+[323 条配对分数](https://github.com/Zhi-Chao-PAN/research-agent-bench/blob/3a72a4326b647d63a2026b1a2aa4f47fda80e482/results/paired_agent_preset6_per_query.csv) · [方法与局限](https://github.com/Zhi-Chao-PAN/research-agent-bench/blob/3a72a4326b647d63a2026b1a2aa4f47fda80e482/METHOD_NOTE_EN.md) · [个人复验记录](https://github.com/Zhi-Chao-PAN/personal-website/blob/e8fc7546eeab074ef29dba272668ab4b68e27293/public/evidence/autoresearch-v16-formal-workflow-summary.json) · [证据与操作分工](https://www.panzhichao.com/zh/projects/autoresearch-evidence-pack)
 
-用于调度本地 AI CLI 的 Windows PowerShell 工具，提供显式工作节点选择、能力检查、有时限的执行和结构化执行记录。各 CLI 保留自己的登录方式，最终由操作者检查结果并决定是否验收。
+<details>
+<summary><strong>另外四个实验，分别能验证什么？</strong></summary>
 
-[项目案例](https://www.panzhichao.com/zh/projects/ai-cli-orchestrator) · [发布版本](https://github.com/Zhi-Chao-PAN/ai-cli-orchestrator/releases)
+- [LoRA 鲁棒性](https://github.com/Zhi-Chao-PAN/lora-robustness-reproduction/tree/c37a6de0271db7290688c9aaa1b6571d750a49ba)修正分词输入后，按相同随机种子做配对比较。可以对照[固定证据包](https://github.com/Zhi-Chao-PAN/lora-robustness-reproduction/releases/tag/reviewer-snapshot-2026-09-23)和[逐个剔除种子的分析](https://github.com/Zhi-Chao-PAN/lora-robustness-reproduction/blob/c37a6de0271db7290688c9aaa1b6571d750a49ba/compare_public.py)，观察微小差值如何改变方向。
+- [电池容量重建](https://github.com/Zhi-Chao-PAN/safety-critical-battery-prognostics/tree/81859258f06207a5d905f8ea0782d4927b286a5b)比较初始化和共同单调后处理对结果的影响。输入包含观测容量，结论只适用于重建和去噪。
+- [结构化表格检索](https://github.com/Zhi-Chao-PAN/structure-aware-rag-empirical/tree/a408eb6066871d95f12a19c2f9be93c6d2be6b4b)用同一数值出现两次的合成表格，检查引用的行、列是否正确。
+- [LangGraph Financial Swarm](https://github.com/Zhi-Chao-PAN/LangGraph-Financial-Swarm/tree/a54718da5544546391e5fa6c221b37398c7cf73d)把多年合成财报逐年对账，再核对检索依据、图表和导出的 CSV。
 
-## 其他项目
+</details>
 
-- **[ModelEval Studio](https://github.com/Zhi-Chao-PAN/model-eval-studio)**：围绕已上传的模型产物和截图，提供 AI 辅助对比、报告修订和证据追溯。[项目案例](https://www.panzhichao.com/zh/projects/model-eval-studio)。
-- **[Structure-Aware Financial RAG](https://github.com/Zhi-Chao-PAN/structure-aware-rag-empirical)**：探索财务表格的文档解析方案，分析检索与回答中的失败案例。[项目案例](https://www.panzhichao.com/zh/projects/structure-aware-rag-empirical)。
-- **[Battery Prognostics](https://github.com/Zhi-Chao-PAN/safety-critical-battery-prognostics)**：电池容量重建与物理约束机制审查，采用公平后处理、留一电芯和多种子对照。[项目案例](https://www.panzhichao.com/zh/projects/safety-critical-battery-prognostics)。
+<details>
+<summary><strong>五个工程项目，从工具执行到结果复核</strong></summary>
 
-## 当前方向
+- [AI CLI Orchestrator](https://github.com/Zhi-Chao-PAN/ai-cli-orchestrator/tree/102f7894b23acc5b5421bddb62679ee1560497bd)让 Windows 用户先检查执行工具的选择，计划发生变化时可阻止执行。
+- [Agent Shared Resources](https://github.com/Zhi-Chao-PAN/agent-shared-resources/blob/bddea4254dff17fb5d846bdfd40d785b04da180b/docs/trial.md)跨客户端预览更新和回滚，试用流程只操作临时配置。
+- [Codex ZCode Remote Relay](https://github.com/Zhi-Chao-PAN/codex-zcode-remote-relay/tree/4eed1c40cedd4be395bae1e9e90ee938265e74aa)以只读方式核对任务交接、结果缺失和人工验收记录。
+- [Lancer 个人派生仓库](https://github.com/Zhi-Chao-PAN/lancer/blob/09308a8b668a90da082175c458520c6bef71ea4c/scripts/verify-public-source.mjs)用独立保存的清单指纹核验导出的源码。
+- [双语个人网站](https://github.com/Zhi-Chao-PAN/personal-website/tree/e8fc7546eeab074ef29dba272668ab4b68e27293)汇集了项目案例和可动手调整容差的交互示例。
 
-- 完善 AI 产品的用户流程、结果证据和发布维护方式。
-- 研究评测方法与智能体调度，让假设、限制和验收标准更清楚。
-- 准备 AI / 计算机方向硕士升学，同时寻找 AI 应用产品、评测和智能体工具方向的工作机会。
+</details>
 
-## 联系
+---
 
-欢迎访问 [panzhichao.com](https://www.panzhichao.com/zh) 查看完整项目案例和联系方式，也可以浏览我的 [GitHub 仓库](https://github.com/Zhi-Chao-PAN?tab=repositories)。
-
-更新于 2026 年 9 月 23 日。
+代码链接固定在 2026 年 12 月复核过的提交，线上网站和默认分支可能有所不同。

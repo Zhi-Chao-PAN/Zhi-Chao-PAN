@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 244" role="img" aria-labelledby="title desc" lang="zh">
+  <title id="title">323 条配对查询 · nDCG@10</title>
+  <desc id="desc">59 胜, 208 平, 56 负. 均值差 +0.001581. 95% 区间 [-0.002687, +0.005901]</desc>
+  <rect width="600" height="244" rx="16" fill="#f4f7f8"/>
+  <g font-family="system-ui, sans-serif" font-size="18" fill="#192f41">
+    <text x="26" y="37" font-weight="700" font-size="22">323 条配对查询</text>
+    <text x="574" y="37" text-anchor="end">nDCG@10</text>
+    <g text-anchor="middle" font-weight="600">
+    <rect x="26.00" y="58" width="100.10" height="21" fill="#006d61"/>
+    <text x="76.05" y="105">59 胜</text>
+    <rect x="126.10" y="58" width="352.89" height="21" fill="#dbe2e6"/>
+    <text x="302.54" y="105">208 平</text>
+    <rect x="478.99" y="58" width="95.01" height="21" fill="#a53b16"/>
+    <text x="526.50" y="105">56 负</text>
+    </g>
+    <path d="M26 125H574" stroke="#c4cfd3"/>
+    <text x="26" y="156" font-weight="700">均值差  +0.001581</text>
+    <text x="574" y="156" text-anchor="end">95% 区间</text>
+    <path d="M26 188H574" stroke="#bec8cc" stroke-width="2"/>
+    <path d="M300 165V206" stroke="#536372" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M177.29 188H569.48 M177.29 178V198 M569.48 178V198" stroke="#173c57" stroke-width="4"/>
+    <circle cx="372.20" cy="188" r="8" fill="#006d61" stroke="#fff" stroke-width="2"/>
+    <text x="177.29" y="226" text-anchor="middle">-0.002687</text>
+    <text x="300" y="226" text-anchor="middle">0</text>
+    <text x="574" y="226" text-anchor="end">+0.005901</text>
+  </g>
+</svg>
