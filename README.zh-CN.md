@@ -60,7 +60,7 @@ python3 tools/audit_runs.py \
 
 - [LoRA 鲁棒性](https://github.com/Zhi-Chao-PAN/lora-robustness-reproduction/tree/c37a6de0271db7290688c9aaa1b6571d750a49ba)修正分词输入后，按相同随机种子做配对比较。可以对照[固定证据包](https://github.com/Zhi-Chao-PAN/lora-robustness-reproduction/releases/tag/reviewer-snapshot-2026-09-23)和[逐个剔除种子的分析](https://github.com/Zhi-Chao-PAN/lora-robustness-reproduction/blob/c37a6de0271db7290688c9aaa1b6571d750a49ba/compare_public.py)，观察微小差值如何改变方向。
 - [电池容量重建](https://github.com/Zhi-Chao-PAN/safety-critical-battery-prognostics/tree/81859258f06207a5d905f8ea0782d4927b286a5b)比较初始化和共同单调后处理对结果的影响。输入包含观测容量，结论只适用于重建和去噪。
-- [结构化表格检索](https://github.com/Zhi-Chao-PAN/structure-aware-rag-empirical/tree/a408eb6066871d95f12a19c2f9be93c6d2be6b4b)用同一数值出现两次的合成表格，检查引用的行、列是否正确。
+- [结构化表格检索](https://github.com/Zhi-Chao-PAN/structure-aware-rag-empirical/tree/4a557b21054657d488c395cab4c812f9c8f07f10)用同一数值出现两次的合成表格，检查引用的行、列是否正确。
 - [LangGraph Financial Swarm](https://github.com/Zhi-Chao-PAN/LangGraph-Financial-Swarm/tree/a54718da5544546391e5fa6c221b37398c7cf73d)把多年合成财报逐年对账，再核对检索依据、图表和导出的 CSV。
 
 </details>
@@ -71,7 +71,7 @@ python3 tools/audit_runs.py \
 - [AI CLI Orchestrator](https://github.com/Zhi-Chao-PAN/ai-cli-orchestrator/tree/102f7894b23acc5b5421bddb62679ee1560497bd)让 Windows 用户先检查执行工具的选择，计划发生变化时可阻止执行。
 - [Agent Shared Resources](https://github.com/Zhi-Chao-PAN/agent-shared-resources/blob/bddea4254dff17fb5d846bdfd40d785b04da180b/docs/trial.md)跨客户端预览更新和回滚，试用流程只操作临时配置。
 - [Codex ZCode Remote Relay](https://github.com/Zhi-Chao-PAN/codex-zcode-remote-relay/tree/4eed1c40cedd4be395bae1e9e90ee938265e74aa)以只读方式核对任务交接、结果缺失和人工验收记录。
-- [Lancer 个人派生仓库](https://github.com/Zhi-Chao-PAN/lancer/blob/09308a8b668a90da082175c458520c6bef71ea4c/scripts/verify-public-source.mjs)用独立保存的清单指纹核验导出的源码。
+- [Lancer 个人派生仓库](https://github.com/Zhi-Chao-PAN/lancer/blob/d8b1242bfd752cbb10169d46a1c24832a2a803d7/scripts/verify-public-source.mjs)用独立保存的清单指纹核验导出的源码。
 - [双语个人网站](https://github.com/Zhi-Chao-PAN/personal-website/tree/e8fc7546eeab074ef29dba272668ab4b68e27293)汇集了项目案例和可动手调整容差的交互示例。
 
 </details>

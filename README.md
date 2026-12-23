@@ -60,7 +60,7 @@ In the separate [r2 experiment](https://github.com/Zhi-Chao-PAN/research-agent-b
 
 - [LoRA robustness](https://github.com/Zhi-Chao-PAN/lora-robustness-reproduction/tree/c37a6de0271db7290688c9aaa1b6571d750a49ba) compares matched seeds after a tokenizer correction. Inspect the [fixed evidence](https://github.com/Zhi-Chao-PAN/lora-robustness-reproduction/releases/tag/reviewer-snapshot-2026-09-23) and [leave-one-seed-out analysis](https://github.com/Zhi-Chao-PAN/lora-robustness-reproduction/blob/c37a6de0271db7290688c9aaa1b6571d750a49ba/compare_public.py). Small differences can change sign.
 - [Battery capacity reconstruction](https://github.com/Zhi-Chao-PAN/safety-critical-battery-prognostics/tree/81859258f06207a5d905f8ea0782d4927b286a5b) tests sensitivity to initialization and shared monotonic postprocessing. Observed capacity is an input, so these results cover reconstruction and denoising.
-- [Structure-aware RAG](https://github.com/Zhi-Chao-PAN/structure-aware-rag-empirical/tree/a408eb6066871d95f12a19c2f9be93c6d2be6b4b) asks whether a number came from the right row and column. Try the synthetic table where the same value appears twice.
+- [Structure-aware RAG](https://github.com/Zhi-Chao-PAN/structure-aware-rag-empirical/tree/4a557b21054657d488c395cab4c812f9c8f07f10) asks whether a number came from the right row and column. Try the synthetic table where the same value appears twice.
 - [LangGraph Financial Swarm](https://github.com/Zhi-Chao-PAN/LangGraph-Financial-Swarm/tree/a54718da5544546391e5fa6c221b37398c7cf73d) reconciles multi-year synthetic statements with the retrieved evidence, charts and exported CSV.
 
 </details>
@@ -71,7 +71,7 @@ In the separate [r2 experiment](https://github.com/Zhi-Chao-PAN/research-agent-b
 - [AI CLI Orchestrator](https://github.com/Zhi-Chao-PAN/ai-cli-orchestrator/tree/102f7894b23acc5b5421bddb62679ee1560497bd) lets a Windows operator review the worker selection and stop a run if the plan changes.
 - [Agent Shared Resources](https://github.com/Zhi-Chao-PAN/agent-shared-resources/blob/bddea4254dff17fb5d846bdfd40d785b04da180b/docs/trial.md) previews updates and rollbacks across clients. Its local trial uses temporary settings.
 - [Codex ZCode Remote Relay](https://github.com/Zhi-Chao-PAN/codex-zcode-remote-relay/tree/4eed1c40cedd4be395bae1e9e90ee938265e74aa) checks handoffs, missing results and human acceptance records with a read-only audit.
-- [Lancer fork](https://github.com/Zhi-Chao-PAN/lancer/blob/09308a8b668a90da082175c458520c6bef71ea4c/scripts/verify-public-source.mjs) checks an exported source tree against a separately saved manifest hash.
+- [Lancer fork](https://github.com/Zhi-Chao-PAN/lancer/blob/d8b1242bfd752cbb10169d46a1c24832a2a803d7/scripts/verify-public-source.mjs) checks an exported source tree against a separately saved manifest hash.
 - [Personal website](https://github.com/Zhi-Chao-PAN/personal-website/tree/e8fc7546eeab074ef29dba272668ab4b68e27293) brings the case studies and an interactive tolerance example into one bilingual portfolio.
 
 </details>
